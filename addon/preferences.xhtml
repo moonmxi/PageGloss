@@ -1,0 +1,47 @@
+<vbox id="pg-settings" onload="Zotero.PageGloss.mount(this)">
+  <vbox class="main-section">
+    <html:div xmlns="http://www.w3.org/1999/xhtml" id="pg-form">
+      <div class="pg-hero">
+        <strong>划词翻译</strong>
+        <span>在阅读器中选中文字，译文会出现在标注工具下方。</span>
+      </div>
+      <label for="pg-key">API Key</label>
+      <div class="pg-row">
+        <input id="pg-key" type="password" autocomplete="off" spellcheck="false" placeholder="粘贴 API Key" />
+        <button id="pg-clear" type="button">清除密钥</button>
+      </div>
+      <label class="pg-option"><input id="pg-remember" type="checkbox" />用系统密钥库加密保存密钥</label>
+      <div class="pg-fields">
+        <div><label for="pg-model">模型</label><input id="pg-model" type="text" spellcheck="false" maxlength="180"/></div>
+        <div><label for="pg-target">目标语言</label><input id="pg-target" type="text" maxlength="48"/></div>
+      </div>
+      <label for="pg-url">API 地址</label>
+      <input id="pg-url" type="text" spellcheck="false" maxlength="1024"/>
+      <div class="pg-hint">可填服务根地址、含 /v1 的地址或完整的 /chat/completions 地址。换地址后请重新填密钥。</div>
+      <label class="pg-option"><input id="pg-auto" type="checkbox" />选中后自动翻译</label>
+      <div class="pg-hint">翻译时将选区和命中的术语发给上方服务，可能产生 API 费用。关闭后需点击“翻译”。</div>
+      <label class="pg-option"><input id="pg-context" type="checkbox" />结合文献语境判断词义</label>
+      <div class="pg-hint">按需附带原句片段、标题或从摘要提取的缩写释义，合计最多 192 字节。</div>
+      <details id="pg-domain-section">
+        <summary>研究方向与翻译偏好 <span id="pg-domain-label"></span></summary>
+        <textarea id="pg-domain" aria-label="研究方向与翻译偏好" rows="7" maxlength="2000" spellcheck="false" placeholder="可写研究方向、术语习惯和译文风格。留空使用通用翻译。"></textarea>
+        <div class="pg-row pg-domain-actions">
+          <button type="button" id="pg-reset-domain">恢复默认偏好</button>
+          <button type="button" id="pg-clear-domain">清空偏好</button>
+        </div>
+        <div class="pg-hint">偏好随每次翻译请求发送。留空使用通用翻译，指定译法以术语表为准。</div>
+      </details>
+      <details>
+        <summary>自定义术语表</summary>
+        <textarea id="pg-glossary" aria-label="术语表" rows="3" spellcheck="false" placeholder="每行一条，例如 dependency graph=依赖图"></textarea>
+        <div class="pg-hint">区分大小写。整段选区匹配时直接显示指定译文。</div>
+      </details>
+      <div class="pg-actions">
+        <button type="button" id="pg-save">保存</button>
+        <button type="button" id="pg-test">保存并试译</button>
+        <button type="button" id="pg-default">填入 DeepSeek 默认值</button>
+      </div>
+      <div id="pg-feedback" role="status" aria-live="polite"></div>
+    </html:div>
+  </vbox>
+</vbox>

@@ -1,0 +1,19 @@
+{
+  "manifest_version": 2,
+  "name": "页译 · PageGloss",
+  "version": "1.0.0",
+  "description": "Zotero 阅读器划词翻译，支持 DeepSeek Flash、上下文消歧和自定义术语。",
+  "author": "PageGloss",
+  "icons": {
+    "48": "icon.svg",
+    "96": "icon.svg"
+  },
+  "applications": {
+    "zotero": {
+      "id": "pagegloss@zotero.local",
+      "update_url": "https://pagegloss.invalid/updates.json",
+      "strict_min_version": "10.0",
+      "strict_max_version": "10.0.*"
+    }
+  }
+}

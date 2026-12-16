@@ -1,0 +1,59 @@
+#pg-form {
+  --pg-accent: light-dark(#086854, #65dac2);
+  --pg-rule: color-mix(in srgb, currentColor 18%, transparent);
+  color: inherit;
+  margin: 0 0 14px;
+  line-height: 1.5;
+  max-width: 620px;
+  user-select: text;
+}
+#pg-form .pg-hero {
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--pg-accent) 9%, transparent);
+}
+#pg-form .pg-hero strong { color: var(--pg-accent); margin-right: 12px; }
+#pg-form label { display: block; margin: 10px 0 4px; font-weight: 600; }
+#pg-form summary { cursor: pointer; font-weight: 600; margin: 10px 0 5px; }
+#pg-form summary:hover { color: var(--pg-accent); }
+#pg-domain-label { color: var(--pg-accent); font-weight: 500; margin-inline-start: 8px; }
+#pg-form .pg-domain-actions { margin-top: 7px; }
+#pg-form .pg-domain-actions button { font-size: .95em; padding: 3px 8px; }
+#pg-form label.pg-option { display: flex; gap: 6px; align-items: center; font-weight: 500; }
+#pg-form .pg-fields { display:grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 14px; }
+#pg-form :is(input:not([type=checkbox]),textarea) {
+  display: block;
+  box-sizing: border-box;
+  margin: 0;
+  min-width: 0;
+  width: 100%;
+  font: inherit;
+  padding: 5px 8px;
+  background-color: color-mix(in srgb, currentColor 3%, transparent);
+  color: inherit;
+  border-radius: 6px;
+  border: 1px solid var(--pg-rule);
+  resize: vertical;
+}
+#pg-form input[type=checkbox] { margin: 0; accent-color: var(--pg-accent); }
+#pg-form .pg-row, #pg-form .pg-actions { display: flex; align-items: center; gap: 8px; }
+#pg-form .pg-actions { margin-top: 14px; flex-wrap: wrap; }
+#pg-form button {
+  appearance: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  padding: 5px 12px;
+  border: 1px solid var(--pg-rule);
+  background: transparent;
+  border-radius: 6px;
+  white-space: nowrap;
+  margin: 0;
+}
+#pg-form button:hover { background: color-mix(in srgb, currentColor 8%, transparent); }
+#pg-form button:disabled { opacity: .45; cursor: default; }
+#pg-form #pg-save { color: white; background: #0a7261; border-color: #0a7261; }
+#pg-form #pg-save:hover { background: #08594d; }
+#pg-form .pg-hint { opacity: .76; font-size: .94em; margin: 4px 0; }
+#pg-feedback { white-space: pre-wrap; overflow-wrap: anywhere; margin-top: 10px; color: var(--pg-accent); }
+#pg-feedback[data-error=true] { color: light-dark(#a13323, #ff9883); }
