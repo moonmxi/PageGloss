@@ -1,0 +1,48 @@
+name: Test and release
+on: push
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+      - name: Check scripts and run offline tests
+        run: |
+          for file in addon/*.js test/*.js; do node --check "$file"; done
+          node --test test/*.test.js
+      - name: Check package
+        run: python3 build.py
+
+  release:
+    if: github.ref_type == 'tag' && startsWith(github.ref_name, 'v') && !github.event.deleted
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Verify version and build release files
+        run: |
+          python3 build.py "$GITHUB_REF_NAME"
+          cd dist
+          mv "PageGloss-${GITHUB_REF_NAME#v}.xpi" PageGloss.xpi
+          sha256sum PageGloss.xpi > PageGloss.xpi.sha256
+      - name: Publish tagged version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/PageGloss.xpi dist/PageGloss.xpi.sha256 \
+            --repo "$GITHUB_REPOSITORY" --verify-tag --latest \
+            --title "页译 PageGloss $GITHUB_REF_NAME" --notes-file docs/release.md

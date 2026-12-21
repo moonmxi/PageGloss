@@ -46,7 +46,7 @@ test("完整句默认不附带邻文，仅发送选区内缩写的释义", () =>
 });
 
 test("中英文、转义字符与多字节字符均满足 192 字节语境预算", () => {
-  const paper = ctx.indexPaper("集合通信".repeat(30), "We propose Contention-Aware Routing (CAR).");
+  const paper = ctx.indexPaper("示例论文".repeat(30), "We propose Contention-Aware Routing (CAR).");
   for (const unit of ["中", "😀", "GPU ", '"', "\\", "\n", "σ²", "scale-out "]) {
     for (const n of [0, 1, 3, 12, 55, 100]) {
       const context = ctx.selectContext(paper, n % 2 ? "CAR" : "collective",

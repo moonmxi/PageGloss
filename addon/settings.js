@@ -60,11 +60,9 @@ var PageGlossSettings = (() => {
     el("remember").checked = remember;
     function updateDomain() {
       const value = el("domain").value.trim();
-      el("domain-label").textContent = !value ? "通用翻译"
-        : value === defaults.domain ? "AI Infra · 集合通信" : "已自定义";
+      el("domain-label").textContent = value ? "已自定义" : "通用翻译";
     }
     el("domain").oninput = updateDomain;
-    el("reset-domain").onclick = () => { el("domain").value = defaults.domain; updateDomain(); };
     el("clear-domain").onclick = () => { el("domain").value = ""; updateDomain(); };
     updateDomain();
     const feedback = (text, error = false) => {
@@ -75,7 +73,7 @@ var PageGlossSettings = (() => {
     function updateKey() {
       const stored = load().encrypted || sessionKey;
       el("key").value = "";
-      el("key").placeholder = stored ? "已配置，留空沿用当前密钥" : "粘贴 API Key";
+      el("key").placeholder = stored ? "已配置，留空沿用当前密钥" : "粘贴自己的 API Key";
       el("clear").disabled = !stored;
     }
     updateKey();
@@ -106,7 +104,7 @@ var PageGlossSettings = (() => {
         reset();
         feedback("已保存。");
         if (!test || !root.isConnected) return;
-        const sentence = "Each rank launches an asynchronous AllReduce to overlap communication with computation.";
+        const sentence = "The results were consistent across three independent studies.";
         await engine.run(root, { ...next, glossary: "" }, sentence, {}, state => {
           const stats = state.complete ? PageGlossCore.stats(state) : state.status;
           feedback("已保存 · " + stats + "\n" + sentence + "\n" + (state.error || state.text), !!state.error);

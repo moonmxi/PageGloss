@@ -57,7 +57,7 @@ async function runTest() {
     field("test").click();
     await waitFor("translation test", () => !field("test").disabled && field("feedback").textContent);
     await record(field("feedback").textContent);
-    if (!field("feedback").textContent.includes("使通信与计算重叠")) throw Error("Test response missing");
+    if (!field("feedback").textContent.includes("结果一致")) throw Error("Test response missing");
     const opts = Zotero.Prefs.get("pagegloss.options");
     if (!opts || opts.includes("fixture-local") || !Zotero.OSKeyStore.isEncrypted(JSON.parse(opts).encrypted)) throw Error("Key storage failed");
     prefs.close();
@@ -113,10 +113,10 @@ async function runTest() {
     const input = id => settings.document.getElementById("pg-" + id);
     await waitFor("restored settings", () => input("url")?.value?.includes("127.0.0.1"));
     input("domain-section").open = true;
+    if (input("domain").value || input("glossary").value) throw Error("Unexpected defaults");
+    input("domain").value = "test";
     input("clear-domain").click();
     if (input("domain").value || input("domain-label").textContent !== "通用翻译") throw Error("Clear domain failed");
-    input("reset-domain").click();
-    if (!input("domain").value.includes("集合通信")) throw Error("Restore domain failed");
     input("domain").value = "优先使用经济学术语";
     input("domain").dispatchEvent(new settings.Event("input"));
     if (input("domain-label").textContent !== "已自定义") throw Error("Domain indicator failed");
@@ -126,7 +126,7 @@ async function runTest() {
     input("save").click();
     await waitFor("save", () => input("feedback").textContent.includes("已保存"));
     if (JSON.parse(Zotero.Prefs.get("pagegloss.options")).config.domain !== "优先使用经济学术语") throw Error("Domain save failed");
-    await record("domain edit, reset and save");
+    await record("domain edit, clear and save");
     settings.close();
     view._setSelectionRanges();
     await delay(150);

@@ -4,10 +4,7 @@ var PageGlossCore = (() => {
   const defaults = Object.freeze({
     url: "https://api.deepseek.com", model: "deepseek-flash",
     target: "简体中文", auto: true, context: true, glossary: "",
-    domain: [
-      "AI Infra，侧重集合通信、系统与网络，兼顾软件工程。",
-      "集合通信中 collective 指集合通信操作，reduction 指归约。保留 rank、AllReduce、ReduceScatter、AllGather 等写法。网络中 fabric 优先译为互连网络。"
-    ].join("\n")
+    domain: ""
   });
 
   class Notice extends Error {}

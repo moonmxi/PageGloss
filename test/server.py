@@ -17,15 +17,14 @@ class Mock(BaseHTTPRequestHandler):
         assert payload.get("thinking") == {"type": "disabled"} and payload.get("stream")
         doc = json.loads(payload["messages"][1]["content"])
         instruction = payload["messages"][0]["content"]
-        expected = "AI Infra" if len(requests) < 4 else "优先使用经济学术语"
-        assert expected in instruction
+        assert ("优先使用经济学术语" in instruction) == (len(requests) >= 4)
         requests.append(doc)
         (profile / "requests.json").write_text(json.dumps(requests, indent=2), "utf8")
         self.send_response(200)
         self.send_header("Content-Type", "text/event-stream")
         self.end_headers()
         words = {"effect": ["效", "应"], "income": ["收", "入"], "treatment": ["治", "疗"]}
-        for part in words.get(doc["text"], ["每个 rank 发起异步 AllReduce，", "使通信与计算重叠。"]):
+        for part in words.get(doc["text"], ["三项独立研究的", "结果一致。"]):
             packet = {"choices": [{"delta": {"content": part}, "finish_reason": None}]}
             try:
                 self.wfile.write(("data: " + json.dumps(packet, ensure_ascii=False) + "\r\n\r\n").encode())

@@ -38,8 +38,8 @@ async function testReader() {
     await waitFor("save", () => field("feedback").textContent.includes("已保存"));
     prefs.close();
     const parent = new Zotero.Item("journalArticle");
-    parent.setField("title", "Scheduling Collective Communication on GPU Clusters");
-    parent.setField("abstractNote", "We introduce Contention-Aware Routing (CAR) for GPU clusters. The evaluation uses three network topologies.");
+    parent.setField("title", "Independent Studies and Their Results");
+    parent.setField("abstractNote", "We compare results from three independent studies.");
     await parent.saveTx();
     const item = await Zotero.Attachments.importFromFile({ file: path("samples.pdf"), parentItemID: parent.id });
     const reader = await Zotero.Reader.open(item.id);

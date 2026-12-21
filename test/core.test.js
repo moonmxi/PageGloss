@@ -35,11 +35,12 @@ test("领域偏好可替换和清空，多次翻译按偏好分开缓存", () =>
   const initial = sample({});
   const revised = sample({ domain: "服装材料" });
   const empty = sample({ domain: "  " });
-  assert.match(initial.body.messages[0].content, /AI Infra.*集合通信/);
+  assert.equal(config.domain, "");
+  assert.equal(config.glossary, "");
+  assert.deepEqual(initial, empty);
   assert.match(revised.body.messages[0].content, /服装材料/);
-  assert.doesNotMatch(revised.body.messages[0].content, /AI Infra/);
-  assert.doesNotMatch(empty.body.messages[0].content, /AI Infra|服装材料/);
-  assert.equal(new Set([initial.id, revised.id, empty.id]).size, 3);
+  assert.doesNotMatch(empty.body.messages[0].content, /服装材料/);
+  assert.notEqual(initial.id, revised.id);
 });
 
 test("保留数学上下标、数值和段落，合并软断词", () => {
