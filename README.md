@@ -4,7 +4,7 @@
 
 **[下载最新版 PageGloss.xpi](https://github.com/moonmxi/PageGloss/releases/latest/download/PageGloss.xpi)** · [所有版本与校验文件](https://github.com/moonmxi/PageGloss/releases) · [自动测试](https://github.com/moonmxi/PageGloss/actions)
 
-适用于 Zotero 10.0.x，在 Windows 上的 Zotero 10.0.10 测试。使用云端翻译需要自己的 API Key，服务商可能按量计费。
+支持 Zotero 10 和 11，已在 Windows 上通过 Zotero 10.0.11 和 11.0 测试。使用云端翻译需要自己的 API Key，服务商可能按量计费。
 
 ![划词翻译示例](docs/popup.png)
 
